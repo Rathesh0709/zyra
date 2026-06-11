@@ -2,7 +2,7 @@ class AppConfig {
   /// Google Maps API Key for map rendering (not used for routing)
   /// Routing is handled by OSRM (Open Source Routing Machine)
   /// Make sure Maps SDK is enabled in Google Cloud Console
-  static const googleMapsApiKey = 'AIzaSyDIVHbT8Oq6S6CcUtbY-fJBYChth5PanO4';
+  static const googleMapsApiKey = 'add your own api key';
 
   /// Base URL for the FastAPI backend that performs hazard detection.
   ///
