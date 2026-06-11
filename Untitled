@@ -1,0 +1,3 @@
+set DATABASE_URL=postgresql+asyncpg://postgres:1634@localhost:5432
+conda activate tf_gpu
+uvicorn main:app --host 0.0.0.0 --port 8020 --reload

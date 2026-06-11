@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>3D Navigation Zoom View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-dark": "#0B0E14",
+                        "route-blue": "#2E7DFF",
+                        "hazard-orange": "#FF9500",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        :root {
+            --map-tilt: 65deg;
+            --route-glow: rgba(46, 125, 255, 0.8);
+        }
+        .map-3d-scene {
+            perspective: 1200px;
+            overflow: hidden;
+            background: radial-gradient(circle at center bottom, #1a2333 0%, #0B0E14 100%);
+        }
+        .map-floor {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 80px 80px;
+            transform: rotateX(var(--map-tilt)) translateY(0%);
+            transform-origin: center center;
+        }
+        .map-3d-content {
+            position: absolute;
+            inset: 0;
+            transform: rotateX(var(--map-tilt));
+            transform-origin: center 80%;
+        }
+        .building-block {
+            position: absolute;
+            background: linear-gradient(to top, #1e293b, #334155);
+            border: 1px solid rgba(255,255,255,0.1);
+            transform-style: preserve-3d;
+        }
+        .building-block::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255,255,255,0.05);
+            transform: translateZ(20px);
+        }
+        .glowing-route {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 32px;
+            height: 2000px;
+            background: linear-gradient(to top, var(--route-blue), #5e9eff);
+            transform: translateX(-50%);
+            box-shadow: 0 0 40px var(--route-glow);
+            filter: blur(1px);
+        }
+        .glowing-route::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4) 50%, transparent);
+        }
+        .glass-panel {
+            background: rgba(20, 24, 33, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .hazard-glow {
+            box-shadow: 0 12px 40px rgba(255, 149, 0, 0.3);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white overflow-hidden">
+<div class="relative flex h-screen w-full flex-col overflow-hidden bg-background-dark">
+<div class="absolute inset-0 z-0 map-3d-scene">
+<div class="map-floor"></div>
+<div class="map-3d-content">
+<div class="glowing-route"></div>
+<div class="building-block w-24 h-48 left-[20%] top-[40%]"></div>
+<div class="building-block w-32 h-32 right-[15%] top-[55%]"></div>
+<div class="building-block w-16 h-64 left-[10%] top-[10%] opacity-40"></div>
+<div class="building-block w-40 h-24 right-[25%] top-[20%] opacity-60"></div>
+<div class="building-block w-20 h-40 left-[60%] top-[70%]"></div>
+</div>
+<div class="absolute bottom-[25%] left-1/2 -translate-x-1/2 z-10">
+<div class="relative flex flex-col items-center">
+<div class="absolute -bottom-4 w-32 h-12 bg-primary/40 blur-2xl rounded-full"></div>
+<div class="relative group">
+<div class="w-0 h-0 border-l-[22px] border-l-transparent border-r-[22px] border-r-transparent border-b-[48px] border-b-primary drop-shadow-[0_0_20px_rgba(13,89,242,1)] filter brightness-110 transform -skew-x-2"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-20 w-full px-4 pt-14 pb-2">
+<div class="glass-panel flex items-center justify-between rounded-2xl px-6 py-5 shadow-2xl border-white/5">
+<div class="flex flex-col">
+<span class="text-primary text-[10px] font-extrabold uppercase tracking-[0.15em] mb-1">Arrival</span>
+<h2 class="text-white text-2xl font-black leading-tight tracking-tight">
+                    12:45 <span class="text-white/50 font-semibold text-lg">PM</span>
+</h2>
+</div>
+<div class="h-10 w-[1px] bg-white/10 mx-2"></div>
+<div class="flex flex-col items-center">
+<span class="text-white/40 text-[10px] font-extrabold uppercase tracking-[0.15em] mb-1">Time</span>
+<p class="text-white text-xl font-black tracking-tight">15 <span class="text-sm font-bold text-white/60">min</span></p>
+</div>
+<div class="h-10 w-[1px] bg-white/10 mx-2"></div>
+<div class="flex flex-col items-end">
+<span class="text-white/40 text-[10px] font-extrabold uppercase tracking-[0.15em] mb-1">Distance</span>
+<p class="text-white text-xl font-black tracking-tight">12.4 <span class="text-sm font-bold text-white/60">mi</span></p>
+</div>
+</div>
+</div>
+<div class="relative z-20 px-4 mt-4">
+<div class="flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#FF9500] to-[#FFB347] hazard-glow p-4 shadow-2xl border border-white/20">
+<div class="flex items-center gap-4">
+<div class="bg-black/20 rounded-xl p-2.5 text-white flex items-center justify-center">
+<span class="material-symbols-outlined !text-[32px] !fill-1">photo_camera</span>
+</div>
+<div class="flex flex-col">
+<p class="text-white text-lg font-black leading-none mb-1">Speed camera ahead</p>
+<p class="text-white/90 text-sm font-semibold tracking-wide">500 yards away • 55 MPH zone</p>
+</div>
+</div>
+<button class="flex items-center justify-center rounded-xl h-10 px-4 bg-black/30 text-white text-xs font-black uppercase tracking-widest hover:bg-black/40 transition-colors">
+                Dismiss
+            </button>
+</div>
+</div>
+<div class="flex-1"></div>
+<div class="relative z-20 p-4 pb-12 space-y-6">
+<div class="flex justify-end items-end">
+<div class="flex flex-col gap-4">
+<div class="flex flex-col items-center justify-center w-28 h-28 rounded-3xl glass-panel border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+<span class="text-white text-5xl font-black tracking-tighter">65</span>
+<span class="text-white/40 text-[10px] font-black uppercase tracking-widest">MPH</span>
+</div>
+<div class="flex flex-col items-center justify-center w-28 h-28 rounded-3xl bg-white border-[8px] border-[#E01E1E] shadow-2xl overflow-hidden">
+<span class="text-black text-4xl font-black leading-none pt-2">55</span>
+<div class="w-12 h-[2.5px] bg-black/10 my-1"></div>
+<span class="text-black/60 text-[9px] font-black uppercase tracking-widest">LIMIT</span>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center gap-4">
+<button class="flex-1 flex items-center justify-center rounded-2xl h-18 py-5 px-6 bg-white/5 hover:bg-white/10 glass-panel text-white gap-3 shadow-2xl transition-all active:scale-95 border-white/5">
+<span class="material-symbols-outlined !text-2xl font-bold">close</span>
+<span class="text-xl font-extrabold tracking-tight">End Drive</span>
+</button>
+<div class="flex gap-2">
+<button class="flex size-18 items-center justify-center rounded-2xl glass-panel text-primary shadow-2xl active:scale-95 border-white/10">
+<span class="material-symbols-outlined !text-4xl" style="font-variation-settings: 'FILL' 1">near_me</span>
+</button>
+</div>
+</div>
+</div>
+<div class="h-8 w-full flex justify-center items-end pb-2 pointer-events-none relative z-30">
+<div class="w-32 h-1.5 bg-white/30 rounded-full"></div>
+</div>
+</div>
+
+</body></html>

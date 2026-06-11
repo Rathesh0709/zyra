@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Account &amp; Settings - DriveSafe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<div class="max-w-[430px] mx-auto min-h-screen flex flex-col pb-10">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-primary flex size-12 shrink-0 items-center justify-start cursor-pointer">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-12">Account &amp; Settings</h2>
+</div>
+</header>
+<!-- ProfileHeader -->
+<section class="p-4">
+<div class="bg-white dark:bg-slate-800/40 rounded-xl p-4 flex gap-4 items-center border border-slate-200 dark:border-slate-700/50">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-20 w-20 border-2 border-primary/20" data-alt="Professional profile portrait of a male driver" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBpABwwUJfdVwyiG8CDhcKnM8bBVH0sxLOl5E-1Eb5Y9CJATy8qlqv06WG6XrhxiLf-CEH6gdWvwrCPCH4H9cwm90EJ2MFW04zj_dGQFeOJKiiqUduFt3A9qB7vKnXHMAJVG7Jn5ZUrEd-zFYfXfnnJq6S4cR0CGs77jHdBuZSfLHZr65XWYNUgI8jVmiJ9x6qfevnyCkMSbsGZ1qWFoRui5FHjLEs2YRFASmSbqXnL1Sla_XzkiWqbNC80Tf7PTUp06-qT4LrCXZrx");'>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<p class="text-slate-900 dark:text-white text-xl font-bold leading-tight">Alex Driver</p>
+<p class="text-slate-500 dark:text-[#9ca6ba] text-sm font-normal">alex.driver@example.com</p>
+<div class="mt-2 inline-flex">
+<span class="bg-primary/10 text-primary text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full border border-primary/20">
+                            Premium Member
+                        </span>
+</div>
+</div>
+<div class="text-slate-400">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Section: Driving Preferences -->
+<section>
+<h3 class="text-slate-900 dark:text-white text-sm font-bold uppercase tracking-widest px-6 pb-2 pt-6 opacity-60">Driving Preferences</h3>
+<div class="mx-4 bg-white dark:bg-slate-800/40 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700/50">
+<!-- Slider: Alert Distance -->
+<div class="p-4 border-b border-slate-100 dark:border-slate-700/30">
+<div class="flex w-full shrink-[3] items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-sm">notification_important</span>
+<p class="text-slate-900 dark:text-white text-base font-medium">Alert Distance</p>
+</div>
+<p class="text-primary text-sm font-bold">500m</p>
+</div>
+<div class="flex h-6 w-full items-center gap-4">
+<div class="flex h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-[#3b4354] overflow-hidden">
+<div class="h-full w-[50%] rounded-full bg-primary"></div>
+</div>
+</div>
+<div class="flex justify-between mt-1 text-[10px] text-slate-400 font-medium">
+<span>100m</span>
+<span>1000m</span>
+</div>
+</div>
+<!-- ListItem: Audio Warnings -->
+<div class="flex items-center gap-4 px-4 min-h-[60px] justify-between border-b border-slate-100 dark:border-slate-700/30">
+<div class="flex items-center gap-3">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-9">
+<span class="material-symbols-outlined text-[20px]">volume_up</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium">Audio Warnings</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[28px] w-[48px] cursor-pointer items-center rounded-full border-none bg-slate-200 dark:bg-[#282e39] p-0.5 transition-colors has-[:checked]:bg-primary">
+<input checked="" class="peer invisible absolute" type="checkbox"/>
+<div class="absolute left-0.5 h-[24px] w-[24px] rounded-full bg-white shadow-md transition-all peer-checked:translate-x-[20px]"></div>
+</label>
+</div>
+</div>
+<!-- ListItem: Vibration -->
+<div class="flex items-center gap-4 px-4 min-h-[60px] justify-between">
+<div class="flex items-center gap-3">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-9">
+<span class="material-symbols-outlined text-[20px]">vibration</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium">Haptic Feedback</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[28px] w-[48px] cursor-pointer items-center rounded-full border-none bg-slate-200 dark:bg-[#282e39] p-0.5 transition-colors has-[:checked]:bg-primary">
+<input class="peer invisible absolute" type="checkbox"/>
+<div class="absolute left-0.5 h-[24px] w-[24px] rounded-full bg-white shadow-md transition-all peer-checked:translate-x-[20px]"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Map Preferences -->
+<section>
+<h3 class="text-slate-900 dark:text-white text-sm font-bold uppercase tracking-widest px-6 pb-2 pt-6 opacity-60">Map Preferences</h3>
+<div class="mx-4 bg-white dark:bg-slate-800/40 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700/50">
+<!-- Map Type Selection -->
+<div class="p-4 border-b border-slate-100 dark:border-slate-700/30">
+<p class="text-slate-900 dark:text-white text-base font-medium mb-3">Map Type</p>
+<div class="flex gap-2">
+<button class="flex-1 py-2 px-3 rounded-lg bg-primary text-white text-xs font-bold ring-2 ring-primary ring-offset-2 dark:ring-offset-slate-800">Standard</button>
+<button class="flex-1 py-2 px-3 rounded-lg bg-slate-100 dark:bg-[#282e39] text-slate-500 dark:text-slate-400 text-xs font-bold">Satellite</button>
+<button class="flex-1 py-2 px-3 rounded-lg bg-slate-100 dark:bg-[#282e39] text-slate-500 dark:text-slate-400 text-xs font-bold">Hybrid</button>
+</div>
+</div>
+<!-- ListItem: Night Mode -->
+<div class="flex items-center gap-4 px-4 min-h-[60px] justify-between">
+<div class="flex items-center gap-3">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-9">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium">Automatic Night Mode</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[28px] w-[48px] cursor-pointer items-center rounded-full border-none bg-slate-200 dark:bg-[#282e39] p-0.5 transition-colors has-[:checked]:bg-primary">
+<input checked="" class="peer invisible absolute" type="checkbox"/>
+<div class="absolute left-0.5 h-[24px] w-[24px] rounded-full bg-white shadow-md transition-all peer-checked:translate-x-[20px]"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: System -->
+<section>
+<h3 class="text-slate-900 dark:text-white text-sm font-bold uppercase tracking-widest px-6 pb-2 pt-6 opacity-60">System</h3>
+<div class="mx-4 bg-white dark:bg-slate-800/40 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700/50">
+<!-- Status Row -->
+<div class="flex items-center gap-4 px-4 min-h-[60px] justify-between border-b border-slate-100 dark:border-slate-700/30">
+<div class="flex items-center gap-3">
+<div class="text-emerald-500 flex items-center justify-center rounded-lg bg-emerald-500/10 shrink-0 size-9">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium">Backend Connection</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-emerald-500 animate-pulse"></div>
+<p class="text-emerald-500 text-sm font-bold">Live</p>
+</div>
+</div>
+<!-- Version Info -->
+<div class="flex items-center gap-4 px-4 min-h-[60px] justify-between">
+<div class="flex items-center gap-3">
+<div class="text-slate-400 flex items-center justify-center rounded-lg bg-slate-400/10 shrink-0 size-9">
+<span class="material-symbols-outlined text-[20px]">info</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium">App Version</p>
+</div>
+<p class="text-slate-500 dark:text-[#9ca6ba] text-sm">v2.4.0</p>
+</div>
+</div>
+</section>
+<!-- Footer Actions -->
+<section class="mt-8 px-4 flex flex-col gap-3">
+<button class="w-full bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 py-4 rounded-xl text-slate-900 dark:text-white font-bold transition-active active:scale-95">
+                Sign Out
+            </button>
+<button class="w-full py-2 text-rose-500 text-sm font-medium hover:underline">
+                Delete Account
+            </button>
+</section>
+</div>
+</body></html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Registration - DriveSafe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .ios-status-bar {
+            height: 44px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display">
+<!-- Main Container -->
+<div class="relative flex min-h-screen w-full flex-col max-w-[430px] mx-auto overflow-x-hidden shadow-2xl">
+<!-- Header / Top Bar -->
+<div class="flex items-center p-4 pt-6 justify-between sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-10">
+<div class="flex size-10 items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Create Account</h2>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 flex flex-col px-6 pb-10">
+<!-- Headline Section -->
+<div class="pt-8 pb-6">
+<h1 class="text-[32px] font-bold leading-tight tracking-tight">Join the community</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal leading-normal mt-2">
+                    Sign up to get real-time hazard alerts and drive safer today.
+                </p>
+</div>
+<!-- Form Fields Section -->
+<div class="space-y-4">
+<!-- Full Name -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold px-1">Full Name</label>
+<div class="relative">
+<input class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1b1f27] h-14 px-4 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-gray-400 dark:placeholder:text-gray-500" placeholder="e.g. John Doe" type="text"/>
+</div>
+</div>
+<!-- Username -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold px-1">Username</label>
+<div class="relative">
+<input class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1b1f27] h-14 px-4 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-gray-400 dark:placeholder:text-gray-500" placeholder="Choose a unique username" type="text"/>
+</div>
+</div>
+<!-- Email Address -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold px-1">Email Address</label>
+<div class="relative">
+<input class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1b1f27] h-14 px-4 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-gray-400 dark:placeholder:text-gray-500" placeholder="name@example.com" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold px-1">Password</label>
+<div class="relative flex items-center">
+<input class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1b1f27] h-14 px-4 pr-12 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-gray-400 dark:placeholder:text-gray-500" placeholder="Minimum 8 characters" type="password"/>
+<span class="material-symbols-outlined absolute right-4 text-gray-400 cursor-pointer">visibility</span>
+</div>
+</div>
+<!-- Repeat Password -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold px-1">Repeat Password</label>
+<div class="relative flex items-center">
+<input class="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#1b1f27] h-14 px-4 pr-12 text-base focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-gray-400 dark:placeholder:text-gray-500" placeholder="Confirm your password" type="password"/>
+<span class="material-symbols-outlined absolute right-4 text-gray-400 cursor-pointer">visibility</span>
+</div>
+</div>
+</div>
+<!-- Terms and Policy -->
+<div class="mt-6 px-1">
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    By clicking Sign Up, you agree to our <a class="text-primary font-medium" href="#">Terms of Service</a> and <a class="text-primary font-medium" href="#">Privacy Policy</a> regarding your location data.
+                </p>
+</div>
+<!-- Action Button -->
+<div class="mt-8">
+<button class="w-full bg-primary hover:bg-blue-600 active:scale-[0.98] text-white text-base font-bold h-14 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2">
+                    Sign Up
+                    <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+<!-- Footer Link -->
+<div class="mt-10 mb-6 text-center">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                    Already have an account? 
+                    <a class="text-primary font-bold ml-1 hover:underline" href="#">Login</a>
+</p>
+</div>
+<!-- Decorative Visual (optional) -->
+<div class="mt-auto pt-8 flex justify-center">
+<div class="w-24 h-1 bg-gray-300 dark:bg-gray-800 rounded-full"></div>
+</div>
+</div>
+</div>
+</body></html>

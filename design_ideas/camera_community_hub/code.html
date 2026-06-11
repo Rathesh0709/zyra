@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Camera Community Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "warning": "#f97316",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #101622;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .map-gradient-overlay {
+            background: linear-gradient(180deg, rgba(16, 22, 34, 0.8) 0%, rgba(16, 22, 34, 0) 20%, rgba(16, 22, 34, 0) 80%, rgba(16, 22, 34, 0.9) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white overflow-hidden">
+<div class="relative flex h-screen w-full flex-col max-w-[430px] mx-auto overflow-hidden shadow-2xl">
+<!-- Top App Bar Overlay -->
+<div class="absolute top-0 left-0 w-full z-20">
+<div class="flex items-center bg-background-dark/80 backdrop-blur-md p-4 pb-2 justify-between border-b border-white/5">
+<div class="text-white flex size-12 shrink-0 items-center justify-start">
+<span class="material-symbols-outlined">menu</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center">Community Hub</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex cursor-pointer items-center justify-center rounded-xl h-10 w-10 bg-white/10 text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+<!-- Quick Filters -->
+<div class="flex gap-2 p-3 overflow-x-auto no-scrollbar">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white text-sm font-medium rounded-full shadow-lg">
+<span class="material-symbols-outlined text-xs">camera_outdoor</span>
+                    Speed Cameras
+                </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-background-dark/90 text-white/70 text-sm font-medium rounded-full border border-white/10">
+<span class="material-symbols-outlined text-xs">warning</span>
+                    Hazards
+                </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-background-dark/90 text-white/70 text-sm font-medium rounded-full border border-white/10">
+<span class="material-symbols-outlined text-xs">traffic</span>
+                    Traffic
+                </button>
+</div>
+</div>
+<!-- Map Background -->
+<div class="absolute inset-0 z-0">
+<div class="relative w-full h-full bg-[#1b1f27]" data-alt="Dark navigation map showing city streets and camera locations" data-location="Downtown Los Angeles Map View" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDtx-6DsAh3lvTjLJbw7D9H5EzcNpgnMnXorcx4lLGqrnqeg7FnNIe1a4ywqnRj50FFWciiiOYp-PP4mNjBRPsog6-0Wl4EDXRlm9azkp2mxLTZ6GDx9iuLbnWdFolKtXbiFMFTtqt7HD0M3bm8YZhuORE2UNOFbqkTLyMjPC85h9ZCKM0ZIn66G9-dPwzKFNd1lxVhoUp3-GHO7hDreKE9YQKgkxiMexV_1cLYrrIqsfcARqsMfeUfbCHa0HmS5zed1NkdCqZrClTQ'); background-size: cover; background-position: center;">
+<div class="absolute inset-0 map-gradient-overlay"></div>
+<!-- Camera Clusters -->
+<div class="absolute top-1/3 left-1/4">
+<div class="relative flex items-center justify-center">
+<div class="absolute animate-ping size-10 rounded-full bg-primary/20"></div>
+<div class="z-10 bg-primary border-2 border-white size-8 rounded-full flex items-center justify-center text-xs font-bold text-white shadow-xl">
+                            12
+                        </div>
+</div>
+</div>
+<!-- Individual Camera Warning -->
+<div class="absolute top-1/2 right-1/3">
+<div class="relative flex flex-col items-center">
+<div class="bg-warning text-white p-1 rounded-lg shadow-xl flex items-center gap-1 animate-bounce">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+<span class="text-[10px] font-bold pr-1">80 KM/H</span>
+</div>
+<div class="w-0.5 h-2 bg-warning"></div>
+</div>
+</div>
+<!-- Current User Location -->
+<div class="absolute top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="size-6 bg-primary rounded-full border-2 border-white shadow-[0_0_15px_rgba(13,89,242,0.6)]"></div>
+</div>
+</div>
+</div>
+<!-- Floating Map Controls -->
+<div class="absolute bottom-40 right-4 z-10 flex flex-col gap-3">
+<div class="flex flex-col gap-0.5 rounded-xl overflow-hidden shadow-2xl">
+<button class="flex size-11 items-center justify-center bg-background-dark/90 backdrop-blur-md text-white border-b border-white/5">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="flex size-11 items-center justify-center bg-background-dark/90 backdrop-blur-md text-white">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+<button class="flex size-11 items-center justify-center rounded-xl bg-background-dark/90 backdrop-blur-md text-white shadow-2xl">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+<!-- Add Camera FAB -->
+<div class="absolute bottom-36 left-4 z-10">
+<button class="flex items-center justify-center rounded-xl h-14 w-14 bg-primary text-white shadow-[0_8px_20px_rgba(13,89,242,0.4)] transition-transform active:scale-95">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<!-- Partially Visible Bottom Sheet -->
+<div class="absolute bottom-0 left-0 w-full z-20 flex flex-col items-stretch bg-background-dark rounded-t-xl border-t border-white/10 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+<!-- Handle -->
+<button class="flex h-6 w-full items-center justify-center bg-transparent">
+<div class="h-1.5 w-12 rounded-full bg-white/20"></div>
+</button>
+<!-- Section Header -->
+<div class="px-4 pb-4 pt-2">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="text-white text-lg font-bold leading-tight tracking-tight">My reported cameras</h3>
+<p class="text-white/50 text-xs mt-0.5">3 locations actively tracked</p>
+</div>
+<span class="material-symbols-outlined text-white/30">chevron_right</span>
+</div>
+</div>
+<!-- Reported Cameras List -->
+<div class="px-4 pb-8 space-y-3">
+<!-- Item 1 -->
+<div class="flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/5">
+<div class="size-12 rounded-lg bg-warning/20 flex items-center justify-center text-warning">
+<span class="material-symbols-outlined">camera_outdoor</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-white font-semibold text-sm truncate">Fixed Speed Trap</p>
+<p class="text-white/50 text-xs truncate">Pacific Coast Highway • 1.2km</p>
+<p class="text-primary text-[10px] font-bold mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]">check_circle</span>
+                            ACTIVE REPORT
+                        </p>
+</div>
+<button class="size-10 flex items-center justify-center text-white/30 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/5">
+<div class="size-12 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">traffic</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-white font-semibold text-sm truncate">Red Light Camera</p>
+<p class="text-white/50 text-xs truncate">Wilshire Blvd &amp; S Figueroa St</p>
+<p class="text-white/30 text-[10px] font-medium mt-0.5">Reported 2h ago</p>
+</div>
+<button class="size-10 flex items-center justify-center text-white/30 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+<!-- iOS Home Indicator Spacing -->
+<div class="h-6 w-full"></div>
+</div>
+</div>
+</body></html>
